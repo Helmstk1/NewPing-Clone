@@ -2,17 +2,17 @@
 // NewPing Library - v1.9.2 - 01/04/2022
 //
 // AUTHOR/LICENSE:
-// Created by Tim Eckel - teckel@leethost.com
-// Copyright 2018 License: Forks and derivitive works are NOT permitted without
+// Created by Tim Eckel - eckel.tim@gmail.com
+// Copyright 2022 License: Forks and derivitive works are NOT permitted without
 // permission. Permission is only granted to use as-is for private and
 // commercial use. If you wish to contribute, make changes, or enhancements,
-// please create a pull request. I get a TON of support issues from this
+// please create a pull request. I get a lot of support issues from this
 // library, most of which comes from old versions, buggy forks or sites without
 // proper documentation, just trying to wrangle this project together.
 //
 // LINKS:
 // Project home: https://bitbucket.org/teckel12/arduino-new-ping/wiki/Home
-// Blog: http://arduino.cc/forum/index.php/topic,106043.0.html
+// Support: https://bitbucket.org/teckel12/arduino-new-ping/issues?status=new&status=open
 //
 // DISCLAIMER:
 // This software is furnished "as is", without technical support, and with no 
