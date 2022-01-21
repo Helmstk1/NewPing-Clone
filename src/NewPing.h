@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// NewPing Library - v1.9.2 - 01/04/2022
+// NewPing Library - v1.9.3 - 01/20/2022
 //
 // AUTHOR/LICENSE:
 // Created by Tim Eckel - eckel.tim@gmail.com
@@ -60,7 +60,7 @@
 //   NewPing::timer_stop() - Stop the timer.
 //
 // HISTORY:
-// 01/04/2022 v1.9.2 - Default to disable timer methods for non-AVR
+// 01/20/2022 v1.9.3 - Default to disable timer methods for non-AVR
 //   microcontrollers and on the ATmega4809 used in the Nano Every.
 // 07/15/2018 v1.9.1 - Added support for ATtiny441 and ATtiny841
 //   microcontrollers.
