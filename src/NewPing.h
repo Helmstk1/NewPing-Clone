@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// NewPing Library - v1.9.4 - 01/26/2022
+// NewPing Library - v1.9.5 - 12/08/2022
 //
 // AUTHOR/LICENSE:
 // Created by Tim Eckel - eckel.tim@gmail.com
@@ -60,17 +60,24 @@
 //   NewPing::timer_stop() - Stop the timer.
 //
 // HISTORY:
+// 12/08/2022 v1.9.5 - Resolved micros() timer overflow bug. Changed example
+//   sketch extensions so they load in latest release of the Arduino IDE.
+//
 // 01/26/2022 v1.9.4 - Added esp32 to the compatible architectures (note:
 //   non-timer methods only)
+//
 // 01/20/2022 v1.9.3 - Default to disable timer methods for non-AVR
 //   microcontrollers and on the ATmega4809 used in the Nano Every.
+//
 // 07/15/2018 v1.9.1 - Added support for ATtiny441 and ATtiny841
 //   microcontrollers.
+//
 // 12/09/2017 v1.9.0 - Added support for the ARM-based Particle devices. If
 //   other ARM-based microcontrollers adopt a similar timer method that the
 //   Particle and Teensy 3.x share, support for other ARM-based microcontrollers
 //   could be possible. Attempt to add to Arduino library manager. License
 //   changed.
+//
 // 07/30/2016 v1.8 - Added support for non-AVR microcontrollers. For non-AVR
 //   microcontrollers, advanced ping_timer() timer methods are disabled due to
 //   inconsistencies or no support at all between platforms. However, standard
@@ -145,7 +152,6 @@
 // ---------------------------------------------------------------------------
 
 #ifndef NewPing_h
-
 	#define NewPing_h
 
 	#if defined (ARDUINO) && ARDUINO >= 100
@@ -167,7 +173,7 @@
 	// Shouldn't need to change these values unless you have a specific need to do so.
 	#define MAX_SENSOR_DISTANCE 500 // Maximum sensor distance can be as high as 500cm, no reason to wait for ping longer than sound takes to travel this distance and back. Default=500
 	#define US_ROUNDTRIP_CM 57      // Microseconds (uS) it takes sound to travel round-trip 1cm (2cm total), uses integer to save compiled code space. Default=57
-	#define US_ROUNDTRIP_IN 146     // Microseconds (uS) it takes sound to travel round-trip 1 inch (2 inches total), uses integer to save compiled code space. Defalult=146
+	#define US_ROUNDTRIP_IN 146     // Microseconds (uS) it takes sound to travel round-trip 1 inch (2 inches total), uses integer to save compiled code space. Default=146
 	#define ONE_PIN_ENABLED true    // Set to "false" to disable one pin mode which saves around 14-26 bytes of binary size. Default=true
 	#define ROUNDING_ENABLED false  // Set to "true" to enable distance rounding which also adds 64 bytes to binary size. Default=false
 	#define URM37_ENABLED false     // Set to "true" to enable support for the URM37 sensor in PWM mode. Default=false
@@ -206,7 +212,7 @@
 	#endif
 
 	// Disable the timer interrupts when using ATmega128, ATmega4809 and all ATtiny microcontrollers.
-	#if defined (__AVR_ATmega128__) || defined(__AVR_ATmega4809__) || defined (__AVR_ATtiny24__) || defined (__AVR_ATtiny44__) || defined (__AVR_ATtiny441__) || defined (__AVR_ATtiny84__) || defined (__AVR_ATtiny841__) || defined (__AVR_ATtiny25__) || defined (__AVR_ATtiny45__) || defined (__AVR_ATtiny85__) || defined (__AVR_ATtiny261__) || defined (__AVR_ATtiny461__) || defined (__AVR_ATtiny861__) || defined (__AVR_ATtiny43U__) || defined (__AVR_ATtiny1614__)
+	#if defined (__AVR_ATmega128__) || defined (__AVR_ATmega4809__) || defined (__AVR_ATtiny24__) || defined (__AVR_ATtiny44__) || defined (__AVR_ATtiny441__) || defined (__AVR_ATtiny84__) || defined (__AVR_ATtiny841__) || defined (__AVR_ATtiny25__) || defined (__AVR_ATtiny45__) || defined (__AVR_ATtiny85__) || defined (__AVR_ATtiny261__) || defined (__AVR_ATtiny461__) || defined (__AVR_ATtiny861__) || defined (__AVR_ATtiny43U__) || defined (__AVR_ATtiny1614__)
 		#undef  TIMER_ENABLED
 		#define TIMER_ENABLED false
 	#endif
@@ -250,9 +256,9 @@
 		#if defined(PARTICLE)
 			#if !defined(portModeRegister)
 				#if defined (STM32F10X_MD)
-					#define portModeRegister(port)     ( &(port->CRL) )
+					#define portModeRegister(port) ( &(port->CRL) )
 				#elif defined (STM32F2XX)
-					#define portModeRegister(port)     ( &(port->MODER) )
+					#define portModeRegister(port) ( &(port->MODER) )
 				#endif
 			#endif
 			volatile uint32_t *_triggerOutput;
@@ -269,6 +275,7 @@
 	#endif
 			unsigned int _maxEchoTime;
 			unsigned long _max_time;
+			unsigned long _at_time;
 	};
 
 
