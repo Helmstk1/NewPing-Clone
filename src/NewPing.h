@@ -19,11 +19,11 @@
 // warranty, express or implied, as to its usefulness for any purpose.
 //
 // BACKGROUND:
-// When I first received an ultrasonic sensor I was not happy with how poorly
-// it worked. Quickly I realized the problem wasn't the sensor, it was the
-// available ping and ultrasonic libraries causing the problem. The NewPing
-// library totally fixes these problems, adds many new features, and breaths
-// new life into these very affordable distance sensors. 
+// Initially, I wasn't happy with how poorly ultrasonic sensors performed. I
+// soon realized the problem was not the sensor, it was the available ping and
+// ultrasonic libraries causing the problem. The NewPing library totally fixes
+// these problems, adds many new features, and breathes new life into these
+// very affordable distance sensors.
 //
 // FEATURES:
 // * Works with many different ultrasonic sensors: SR04, SRF05, SRF06, DYP-ME007, URM37 & Parallax PING)))™.
