@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// NewPing Library - v1.9.5 - 12/08/2022
+// NewPing Library - v1.9.5 - 12/09/2022
 //
 // AUTHOR/LICENSE:
 // Created by Tim Eckel - eckel.tim@gmail.com
@@ -60,8 +60,9 @@
 //   NewPing::timer_stop() - Stop the timer.
 //
 // HISTORY:
-// 12/08/2022 v1.9.5 - Resolved micros() timer overflow bug. Changed example
+// 12/09/2022 v1.9.5 - Resolved micros() timer overflow bug. Changed example
 //   sketch extensions so they load in latest release of the Arduino IDE.
+//   Changed private members to protected for easier 3rd party customization.
 //
 // 01/26/2022 v1.9.4 - Added esp32 to the compatible architectures (note:
 //   non-timer methods only)
