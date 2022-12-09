@@ -242,7 +242,7 @@
 			static void timer_ms(unsigned long frequency, void (*userFunc)(void));
 			static void timer_stop();
 	#endif
-		private:
+		protected:
 			boolean ping_trigger();
 			void set_max_distance(unsigned int max_cm_distance);
 	#if TIMER_ENABLED == true
