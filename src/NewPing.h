@@ -152,20 +152,21 @@
 // ---------------------------------------------------------------------------
 
 #ifndef NewPing_h
+
 	#define NewPing_h
 
-	#if defined (ARDUINO) && ARDUINO >= 100
+	#if defined(ARDUINO) && ARDUINO >= 100
 		#include <Arduino.h>
 	#else
 		#include <WProgram.h>
-		#if defined (PARTICLE)
+		#if defined(PARTICLE)
 			#include <SparkIntervalTimer.h>
 		#else
 			#include <pins_arduino.h>
 		#endif
 	#endif
 
-	#if defined (__AVR__)
+	#if defined(__AVR__)
 		#include <avr/io.h>
 		#include <avr/interrupt.h>
 	#endif
@@ -194,14 +195,14 @@
 	#define NewPingConvert(echoTime, conversionFactor) (max(((unsigned int)echoTime + conversionFactor / 2) / conversionFactor, (echoTime ? 1 : 0)))
 
 	// Detect non-AVR microcontrollers (Teensy 3.x, Arduino DUE, etc.) and don't use port registers or timer interrupts as required.
-	#if (defined (__arm__) && (defined (TEENSYDUINO) || defined (PARTICLE)))
+	#if (defined(__arm__) && (defined(TEENSYDUINO) || defined(PARTICLE)))
 		#define PING_OVERHEAD 1
 		#define PING_TIMER_OVERHEAD 1
 		#define TIMER_ENABLED true
 		#define DO_BITWISE true
-	#elif defined (__AVR__)
-		#define PING_OVERHEAD 5         // Ping overhead in microseconds (uS). Default=5
-		#define PING_TIMER_OVERHEAD 13  // Ping timer overhead in microseconds (uS). Default=13
+	#elif defined(__AVR__)
+		#define PING_OVERHEAD 5        // Ping overhead in microseconds (uS). Default=5
+		#define PING_TIMER_OVERHEAD 13 // Ping timer overhead in microseconds (uS). Default=13
 		#define TIMER_ENABLED true
 		#define DO_BITWISE true
 	#else
@@ -212,13 +213,13 @@
 	#endif
 
 	// Disable the timer interrupts when using ATmega128, ATmega4809 and all ATtiny microcontrollers.
-	#if defined (__AVR_ATmega128__) || defined (__AVR_ATmega4809__) || defined (__AVR_ATtiny24__) || defined (__AVR_ATtiny44__) || defined (__AVR_ATtiny441__) || defined (__AVR_ATtiny84__) || defined (__AVR_ATtiny841__) || defined (__AVR_ATtiny25__) || defined (__AVR_ATtiny45__) || defined (__AVR_ATtiny85__) || defined (__AVR_ATtiny261__) || defined (__AVR_ATtiny461__) || defined (__AVR_ATtiny861__) || defined (__AVR_ATtiny43U__) || defined (__AVR_ATtiny1614__)
+	#if defined(__AVR_ATmega128__) || defined(__AVR_ATmega4809__) || defined(__AVR_ATtiny24__) || defined(__AVR_ATtiny44__) || defined(__AVR_ATtiny441__) || defined(__AVR_ATtiny84__) || defined(__AVR_ATtiny841__) || defined(__AVR_ATtiny25__) || defined(__AVR_ATtiny45__) || defined(__AVR_ATtiny85__) || defined(__AVR_ATtiny261__) || defined(__AVR_ATtiny461__) || defined(__AVR_ATtiny861__) || defined(__AVR_ATtiny43U__) || defined(__AVR_ATtiny1614__)
 		#undef  TIMER_ENABLED
 		#define TIMER_ENABLED false
 	#endif
 
 	// Define timers when using ATmega8, ATmega16, ATmega32 and ATmega8535 microcontrollers.
-	#if defined (__AVR_ATmega8__) || defined (__AVR_ATmega16__) || defined (__AVR_ATmega32__) || defined (__AVR_ATmega8535__)
+	#if defined(__AVR_ATmega8__) || defined(__AVR_ATmega16__) || defined(__AVR_ATmega32__) || defined(__AVR_ATmega8535__)
 		#define OCR2A OCR2
 		#define TIMSK2 TIMSK
 		#define OCIE2A OCIE2
@@ -255,9 +256,9 @@
 			uint8_t _echoBit;
 		#if defined(PARTICLE)
 			#if !defined(portModeRegister)
-				#if defined (STM32F10X_MD)
+				#if defined(STM32F10X_MD)
 					#define portModeRegister(port) ( &(port->CRL) )
-				#elif defined (STM32F2XX)
+				#elif defined(STM32F2XX)
 					#define portModeRegister(port) ( &(port->MODER) )
 				#endif
 			#endif
