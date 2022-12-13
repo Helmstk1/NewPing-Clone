@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// NewPing Library - v1.9.5 - 12/09/2022
+// NewPing Library - v1.9.5 - 12/13/2022
 //
 // AUTHOR/LICENSE:
 // Created by Tim Eckel - eckel.tim@gmail.com
@@ -60,7 +60,7 @@
 //   NewPing::timer_stop() - Stop the timer.
 //
 // HISTORY:
-// 12/09/2022 v1.9.5 - Resolved micros() timer overflow bug. Changed example
+// 12/13/2022 v1.9.5 - Resolved micros() timer overflow bug. Changed example
 //   sketch extensions so they load in latest release of the Arduino IDE.
 //   Changed private members to protected for easier 3rd party customization.
 //
@@ -184,7 +184,7 @@
 	#define NO_ECHO 0               // Value returned if there's no ping echo within the specified MAX_SENSOR_DISTANCE or max_cm_distance. Default=0
 	#define MAX_SENSOR_DELAY 5800   // Maximum uS it takes for sensor to start the ping. Default=5800
 	#define ECHO_TIMER_FREQ 24      // Frequency to check for a ping echo (every 24uS is about 0.4cm accuracy). Default=24
-	#define PING_MEDIAN_DELAY 29000 // Microsecond delay between pings in the ping_median method. Default=29000
+	#define PING_MEDIAN_DELAY 30000 // Microsecond delay between pings in the ping_median method. Default=30000
 	#if URM37_ENABLED == true
 		#undef  US_ROUNDTRIP_CM
 		#undef  US_ROUNDTRIP_IN

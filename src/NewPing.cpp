@@ -111,7 +111,7 @@ unsigned long NewPing::ping_median(uint8_t it, unsigned int max_cm_distance) {
 		} else it--;                   // Ping out of range, skip and don't include as part of median.
 
 		if (i < it && micros() - t < PING_MEDIAN_DELAY)
-			delay((PING_MEDIAN_DELAY + t - micros()) / 1000); // Millisecond delay between pings.
+			delay((PING_MEDIAN_DELAY + t - micros()) >> 10); // Millisecond delay between pings.
 
 	}
 	return (uS[it >> 1]); // Return the ping distance median.
