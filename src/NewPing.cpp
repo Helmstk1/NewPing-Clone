@@ -57,17 +57,17 @@ unsigned int NewPing::ping(unsigned int max_cm_distance) {
 	#else
 		while (!digitalRead(_echoPin))    // Wait for the ping echo.
 	#endif
-			if (micros() - _at_time > _max_time) return NO_ECHO; // Stop the loop and return NO_ECHO (false) if we're beyond the set maximum distance.
+			if (micros() > _max_time) return NO_ECHO; // Stop the loop and return NO_ECHO (false) if we're beyond the set maximum distance.
 #else
 	#if DO_BITWISE == true
 		while (*_echoInput & _echoBit)    // Wait for the ping echo.
 	#else
 		while (digitalRead(_echoPin))     // Wait for the ping echo.
 	#endif
-			if (micros() - _at_time > _max_time) return NO_ECHO; // Stop the loop and return NO_ECHO (false) if we're beyond the set maximum distance.
+			if (micros() > _max_time) return NO_ECHO; // Stop the loop and return NO_ECHO (false) if we're beyond the set maximum distance.
 #endif
 
-	return (micros() - _at_time - (_max_time - _maxEchoTime) - PING_OVERHEAD); // Calculate ping time, include overhead.
+	return (micros() - (_max_time - _maxEchoTime) - PING_OVERHEAD); // Calculate ping time, include overhead.
 }
 
 
@@ -139,17 +139,15 @@ boolean NewPing::ping_trigger() {
 	#endif
 
 	#if URM37_ENABLED == true
-		if (!(*_echoInput & _echoBit)) return false;           // Previous ping hasn't finished, abort.
-		_max_time = _maxEchoTime + MAX_SENSOR_DELAY;           // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
-		_at_time = micros();                                   // Current microseconds timer
-		while (*_echoInput & _echoBit)                         // Wait for ping to start.
-			if (micros() - _at_time > _max_time) return false; // Took too long to start, abort.
+		if (!(*_echoInput & _echoBit)) return false;            // Previous ping hasn't finished, abort.
+		_max_time = micros() + _maxEchoTime + MAX_SENSOR_DELAY; // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
+		while (*_echoInput & _echoBit)                          // Wait for ping to start.
+			if (micros() > _max_time) return false;             // Took too long to start, abort.
 	#else
-		if (*_echoInput & _echoBit) return false;              // Previous ping hasn't finished, abort.
-		_max_time = _maxEchoTime + MAX_SENSOR_DELAY;           // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
-		_at_time = micros();                                   // Current microseconds timer
-		while (!(*_echoInput & _echoBit))                      // Wait for ping to start.
-			if (micros() - _at_time > _max_time) return false; // Took too long to start, abort.
+		if (*_echoInput & _echoBit) return false;               // Previous ping hasn't finished, abort.
+		_max_time = micros() + _maxEchoTime + MAX_SENSOR_DELAY; // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
+		while (!(*_echoInput & _echoBit))                       // Wait for ping to start.
+			if (micros() > _max_time) return false;             // Took too long to start, abort.
 	#endif
 #else
 	#if ONE_PIN_ENABLED == true
@@ -167,22 +165,20 @@ boolean NewPing::ping_trigger() {
 	#endif
 
 	#if URM37_ENABLED == true
-		if (!digitalRead(_echoPin)) return false;              // Previous ping hasn't finished, abort.
-		_max_time = _maxEchoTime + MAX_SENSOR_DELAY;           // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
-		_at_time = micros();                                   // Current microseconds timer
-		while (digitalRead(_echoPin))                          // Wait for ping to start.
-			if (micros() - _at_time > _max_time) return false; // Took too long to start, abort.
+		if (!digitalRead(_echoPin)) return false;               // Previous ping hasn't finished, abort.
+		_max_time = micros() + _maxEchoTime + MAX_SENSOR_DELAY; // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
+		while (digitalRead(_echoPin))                           // Wait for ping to start.
+			if (micros() > _max_time) return false;             // Took too long to start, abort.
 	#else
-		if (digitalRead(_echoPin)) return false;               // Previous ping hasn't finished, abort.
-		_max_time = _maxEchoTime + MAX_SENSOR_DELAY;           // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
-		_at_time = micros();                                   // Current microseconds timer
-		while (!digitalRead(_echoPin))                         // Wait for ping to start.
-			if (micros() - _at_time > _max_time) return false; // Took too long to start, abort.
+		if (digitalRead(_echoPin)) return false;                // Previous ping hasn't finished, abort.
+		_max_time = micros() + _maxEchoTime + MAX_SENSOR_DELAY; // Maximum time we'll wait for ping to start (most sensors are <450uS, the SRF06 can take up to 34,300uS!)
+		while (!digitalRead(_echoPin))                          // Wait for ping to start.
+			if (micros() > _max_time) return false;             // Took too long to start, abort.
 	#endif
 #endif
 
-	_max_time = _maxEchoTime; // Ping started, set the time-out.
-	return true;              // Ping started successfully.
+	_max_time = micros() + _maxEchoTime; // Ping started, set the time-out.
+	return true;                         // Ping started successfully.
 }
 
 
@@ -210,9 +206,9 @@ void NewPing::set_max_distance(unsigned int max_cm_distance) {
 
 
 	boolean NewPing::check_timer() {
-		if (micros() - _at_time > _max_time) { // Outside the time-out limit.
-			timer_stop();                      // Disable timer interrupt
-			return false;                      // Cancel ping timer.
+		if (micros() > _max_time) { // Outside the time-out limit.
+			timer_stop();           // Disable timer interrupt
+			return false;           // Cancel ping timer.
 		}
 
 	#if URM37_ENABLED == false
@@ -221,7 +217,7 @@ void NewPing::set_max_distance(unsigned int max_cm_distance) {
 		if (*_echoInput & _echoBit) {    // Ping echo received.
 	#endif
 			timer_stop();                // Disable timer interrupt
-			ping_result = (micros() - _at_time - (_max_time - _maxEchoTime) - PING_TIMER_OVERHEAD); // Calculate ping time including overhead.
+			ping_result = (micros() - (_max_time - _maxEchoTime) - PING_TIMER_OVERHEAD); // Calculate ping time including overhead.
 			return true;                 // Return ping echo true.
 		}
 
