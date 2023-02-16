@@ -61,8 +61,8 @@
 //
 // HISTORY:
 // 02/16/2023 v1.9.7 - ONE_PIN_ENABLED mode is now automatic, based on if you
-//   use the same trigger and echo pins. Echo TRIGGER_WIDTH can now be modified
-//   if your sensors are out of spec (defaults to 12uS, previously 10uS).
+//   use the same trigger and echo pins. TRIGGER_WIDTH can now be modified if
+//   your sensors are out of spec (defaults to 12uS, previously 10uS).
 //
 // 12/15/2022 v1.9.6 - Reverted timer overflow commit as it contained bugs.
 //
